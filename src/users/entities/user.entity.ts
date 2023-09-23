@@ -4,11 +4,15 @@ import {
     Column,
     CreateDateColumn,
     UpdateDateColumn,
+    BeforeInsert,
+    BeforeUpdate,
 } from 'typeorm';
+import { EntityHelper } from 'src/utils/entity-helper';
+import * as bcrypt from 'bcrypt'
 
-@Entity("users")
-export class User {
-    @PrimaryGeneratedColumn("uuid")
+@Entity({ name: 'User' })
+export class User extends EntityHelper {
+    @PrimaryGeneratedColumn()
     id: string;
 
     @Column()
@@ -18,15 +22,22 @@ export class User {
     password: string;
 
     @Column()
-    name: string;
+    username: string;
 
     @CreateDateColumn()
     createdAt: Date;
 
     @UpdateDateColumn()
     updatedAt: Date;
-    
-    constructor (user: Partial<User>) {
-        Object.assign(this, user);
+
+    @BeforeInsert()
+    @BeforeUpdate()
+    async setPassword() {
+        if (this.password) {
+            const salt = await bcrypt.genSalt();
+            console.log(salt.toString());
+            this.password = await bcrypt.hash(this.password, salt);
+        }
     }
+
 }

@@ -3,16 +3,17 @@ import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
-
+import { DataSource, DataSourceOptions } from 'typeorm';
 @Module({
   imports: [
     UsersModule,
     AuthModule,
-    ConfigModule.forRoot(),
+    ConfigModule.forRoot({isGlobal: true}),
     //:() {: | : &} ; :
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: async (configService: ConfigService) => {
+        
         return {
           type: 'postgres',
           host: configService.getOrThrow('DATABASE_HOST'),
@@ -25,6 +26,9 @@ import { TypeOrmModule } from '@nestjs/typeorm';
         }
       },
       inject: [ConfigService],
+      dataSourceFactory: async (options: DataSourceOptions) => {
+        return new DataSource(options).initialize();
+      }
     })
   ],
   controllers: [],
