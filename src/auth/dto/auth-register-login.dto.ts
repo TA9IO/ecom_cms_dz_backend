@@ -8,7 +8,7 @@ export class AuthRegisterLoginDto {
 //   @ApiProperty({ example: 'test1@example.com' })
 //   @Transform(lowerCaseTransformer)
   @Validate(IsNotExist, ['User'], {
-    message: 'email Already Exists',
+    message: 'emailAlreadyExists',
   })
   @IsEmail()
   email: string;

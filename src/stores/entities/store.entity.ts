@@ -1,0 +1,37 @@
+import { User } from 'src/users/entities/user.entity';
+import {
+    Entity,
+    PrimaryGeneratedColumn,
+    Column,
+    CreateDateColumn,
+    UpdateDateColumn,
+    ManyToOne, // Import this for the user relationship
+} from 'typeorm';
+
+@Entity()
+export class Store {
+    @PrimaryGeneratedColumn()
+    id: number;
+
+    @Column()
+    name: string;
+    //  store-related properties 
+    @Column()
+    description: string;
+
+    @Column()
+    location: string;
+
+    @Column({ default: true })
+    isActive: boolean;
+
+    @CreateDateColumn()
+    createdAt: Date;
+
+    @UpdateDateColumn()
+    updatedAt: Date;
+
+    // Define a Many-to-One relationship with User
+    @ManyToOne(() => User, (user) => user.stores, {onDelete: "CASCADE"})
+    user: User;
+}

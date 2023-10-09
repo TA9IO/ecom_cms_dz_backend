@@ -6,9 +6,11 @@ import {
     UpdateDateColumn,
     BeforeInsert,
     BeforeUpdate,
+    OneToMany,
 } from 'typeorm';
 import { EntityHelper } from 'src/utils/entity-helper';
 import * as bcrypt from 'bcrypt'
+import { Store } from 'src/stores/entities/store.entity';
 
 @Entity({ name: 'User' })
 export class User extends EntityHelper {
@@ -40,4 +42,6 @@ export class User extends EntityHelper {
         }
     }
 
+    @OneToMany(() => Store, (store) => store.user)
+    stores: Store[]; // Define the One-to-Many relationship
 }

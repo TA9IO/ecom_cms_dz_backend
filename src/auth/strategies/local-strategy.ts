@@ -5,7 +5,7 @@ import { AuthService } from '../auth.service';
 
 export class ForbiddenException extends UnauthorizedException {
   constructor() {
-    super('Forbidden');
+    super('user doues not exist');
   }
 }
 

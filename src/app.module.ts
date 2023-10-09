@@ -4,6 +4,7 @@ import { AuthModule } from './auth/auth.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { DataSource, DataSourceOptions } from 'typeorm';
+import { StoresModule } from './stores/stores.module';
 @Module({
   imports: [
     UsersModule,
@@ -29,7 +30,8 @@ import { DataSource, DataSourceOptions } from 'typeorm';
       dataSourceFactory: async (options: DataSourceOptions) => {
         return new DataSource(options).initialize();
       }
-    })
+    }),
+    StoresModule
   ],
   controllers: [],
   providers: [],

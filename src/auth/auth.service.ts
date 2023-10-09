@@ -29,10 +29,10 @@ export class AuthService {
  * token.
  */
   async login(user: User) {
-    const payload = { username: user.username, id: user.id, };
+    const payload = { username: user.username, id: user.id, email: user.email };
     return {
+      user: payload,
       access_token: this.jwtService.sign(payload),
-      refreshToken: this.jwtService.sign(payload, { expiresIn: '7d' }),
     };
   }
 
@@ -43,10 +43,13 @@ export class AuthService {
  * object that contains the data needed to register a user.
  */
 
-  async register(authRegisterLoginDto: AuthRegisterLoginDto): Promise<void> {
-    await this.usersService.create({
+  async register(authRegisterLoginDto: AuthRegisterLoginDto): Promise<any> {
+    const user = await this.usersService.create({
       ...authRegisterLoginDto
     });
+    
+    return user
+
   }
 
 

@@ -17,7 +17,6 @@ export class AuthController {
   @UseGuards(LocalAuthGuard)
   @Post('login')
   async login(@Body() authEmailLoginDto: AuthEmailLoginDto, @Request() req) {
-  console.log('DTO', authEmailLoginDto);
   console.log("body", req.body);
   console.log("user", req.user);
     return await this.authService.login(req.user);
