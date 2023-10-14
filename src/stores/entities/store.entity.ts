@@ -18,8 +18,11 @@ export class Store {
     //  store-related properties 
     @Column()
     description: string;
-
+    
     @Column()
+    logo: string;
+
+    @Column({nullable: true})
     location: string;
 
     @Column({ default: true })

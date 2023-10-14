@@ -8,6 +8,5 @@ export class CreateStoreDto {
   description: string;
 
   @IsString()
-  location: string;
-
+  logo: string;
 }
