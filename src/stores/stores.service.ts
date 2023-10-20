@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateStoreDto } from './dto/create-store.dto';
 import { UpdateStoreDto } from './dto/update-store.dto';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -28,8 +28,15 @@ export class StoresService {
   }
 
 
-  findOne(id: number) {
-    return `This action returns a #${id} store`;
+  async findOneByUser(user: User, storeId: string): Promise<Store> {
+    const store = this.repo
+      .createQueryBuilder('store')
+      .where('store.user = :userId', { userId: user.id })
+      .andWhere('store.id = :storeId', { storeId })
+      .getOne();
+
+      return store;
+    
   }
 
   update(id: number, _updateStoreDto: UpdateStoreDto) {

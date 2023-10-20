@@ -6,7 +6,7 @@ import { UpdateStoreDto } from './dto/update-store.dto';
 import { CurrentUser } from 'src/users/decorators/current-user.decorators';
 import { User } from 'src/users/entities/user.entity';
 import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
-
+import {ParseUUIDPipe} from '@nestjs/common/pipes'
 @Controller('stores')
 export class StoresController {
   constructor(private readonly storesService: StoresService) {}
@@ -22,10 +22,14 @@ export class StoresController {
   // Get the user from the request object (provided by your authentication guard)
   return this.storesService.findAll(user);
   }
-
+  @UseGuards(JwtAuthGuard)
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.storesService.findOne(+id);
+  async findOne(@Param('id', new ParseUUIDPipe()) storeId: string,  @CurrentUser() user: User) {
+    const store = await this.storesService.findOneByUser(user, storeId);
+    if (!store) {
+      return 'no store'
+    }
+    return store
   }
 
   @Patch(':id')
