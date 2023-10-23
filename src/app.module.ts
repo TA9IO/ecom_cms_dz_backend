@@ -5,6 +5,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { DataSource, DataSourceOptions } from 'typeorm';
 import { StoresModule } from './stores/stores.module';
+import { ProductsModule } from './products/products.module';
 @Module({
   imports: [
     UsersModule,
@@ -31,7 +32,8 @@ import { StoresModule } from './stores/stores.module';
         return new DataSource(options).initialize();
       }
     }),
-    StoresModule
+    StoresModule,
+    ProductsModule
   ],
   controllers: [],
   providers: [],
