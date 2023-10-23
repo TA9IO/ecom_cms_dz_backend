@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, HttpException, HttpStatus, NotFoundException } from '@nestjs/common';
 import { UseGuards } from '@nestjs/common/decorators';
 import { StoresService } from './stores.service';
 import { CreateStoreDto } from './dto/create-store.dto';
@@ -27,7 +27,8 @@ export class StoresController {
   async findOne(@Param('id', new ParseUUIDPipe()) storeId: string,  @CurrentUser() user: User) {
     const store = await this.storesService.findOneByUser(user, storeId);
     if (!store) {
-      return 'no store'
+      throw new NotFoundException();
+
     }
     return store
   }
