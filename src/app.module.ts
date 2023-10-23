@@ -6,6 +6,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { DataSource, DataSourceOptions } from 'typeorm';
 import { StoresModule } from './stores/stores.module';
 import { ProductsModule } from './products/products.module';
+import { CategoriesModule } from './categories/categories.module';
 @Module({
   imports: [
     UsersModule,
@@ -33,7 +34,8 @@ import { ProductsModule } from './products/products.module';
       }
     }),
     StoresModule,
-    ProductsModule
+    ProductsModule,
+    CategoriesModule
   ],
   controllers: [],
   providers: [],
