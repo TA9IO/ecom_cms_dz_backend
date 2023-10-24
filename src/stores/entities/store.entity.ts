@@ -1,3 +1,4 @@
+import { Product } from 'src/products/entities/product.entity';
 import { User } from 'src/users/entities/user.entity';
 import {
     Entity,
@@ -5,7 +6,8 @@ import {
     Column,
     CreateDateColumn,
     UpdateDateColumn,
-    ManyToOne, // Import this for the user relationship
+    ManyToOne,
+    OneToMany, // Import this for the user relationship
 } from 'typeorm';
 
 @Entity()
@@ -37,4 +39,6 @@ export class Store {
     // Define a Many-to-One relationship with User
     @ManyToOne(() => User, (user) => user.stores, {onDelete: "CASCADE"})
     user: User;
+    @OneToMany(() => Product, (product) => product.store)
+    products: Product[]; // Define the One-to-Many relationship
 }

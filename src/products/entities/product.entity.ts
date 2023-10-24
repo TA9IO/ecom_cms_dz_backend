@@ -1,50 +1,55 @@
+import { Category } from 'src/categories/entities/category.entity';
+import { Store } from 'src/stores/entities/store.entity';
 import {
-    Entity,
-    PrimaryGeneratedColumn,
-    Column,
-    BaseEntity,
-    ManyToMany,
-    JoinTable,
-    CreateDateColumn,
-    UpdateDateColumn,
-  } from 'typeorm';
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  BaseEntity,
+  ManyToMany,
+  JoinTable,
+  CreateDateColumn,
+  UpdateDateColumn,
+  ManyToOne,
+} from 'typeorm';
 //   import { Category } from './category.entity'; // Import the Category entity
-  
-  @Entity('products')
-  export class Product extends BaseEntity {
-    @PrimaryGeneratedColumn("uuid")
-    id: string;
-  
-    @Column()
-    name: string;
-  
-    @Column({ type: 'float' })
-    price: number;
-  
-    @Column()
-    description: string;
-  
-    // @Column('simple-array', { default: [] })
-    // tags: string[];
-  
-    @Column({ type: 'int', default: Infinity })
-    stock: number;
-  
-    @Column({ type: 'text', nullable: true })
-    imageUrl: string | null;
-  
-    @CreateDateColumn()
-    createdAt: Date;
-  
-    @UpdateDateColumn()
-    updatedAt: Date;
-  
-    @Column({ type: 'boolean', default: true })
-    isActive: boolean;
-  
-    // Define a many-to-many relationship with categories
-    // @ManyToMany(() => Category)
-    // @JoinTable()
-    // categories: Category[];
-  }
-  
+
+@Entity('products')
+export class Product {
+  @PrimaryGeneratedColumn("uuid")
+  id: string;
+
+  @Column()
+  name: string;
+
+  @Column({ type: 'float' })
+  price: number;
+
+  @Column()
+  description: string;
+
+  // @Column('simple-array', { default: [] })
+  // tags: string[];
+
+  @Column({ type: 'int', default: 0 })
+  stock: number;
+
+  @Column({ type: 'text', nullable: true })
+  imageUrl: string | null;
+
+  @CreateDateColumn()
+  createdAt: Date;
+
+  @UpdateDateColumn()
+  updatedAt: Date;
+
+  @Column({ type: 'boolean', default: true })
+  isActive: boolean;
+
+  @ManyToMany(() => Category, category => category.products) // Define a Many-to-Many relationship with Category
+  @JoinTable() // Create the join table in the database
+  categories: Category[]; // This will hold the related categories
+
+  // Define a Many-to-One relationship with User
+  @ManyToOne(() => Store, (store) => store.products, { onDelete: "CASCADE" })
+  store: Store;
+}
