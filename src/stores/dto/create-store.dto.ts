@@ -1,4 +1,4 @@
-import { IsString, IsBoolean, IsDate } from 'class-validator';
+import { IsString } from 'class-validator';
 
 export class CreateStoreDto {
   @IsString()

@@ -24,7 +24,8 @@ export class ProductsService {
       await this.repo.save(product);
       return {product};
     } catch (error) {
-      throw  new BadRequestException("Something bad happened")
+      
+      throw  new BadRequestException("Something bad happened",)
       
     }
   }

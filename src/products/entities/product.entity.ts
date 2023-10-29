@@ -45,7 +45,7 @@ export class Product {
   @Column({ type: 'boolean', default: true })
   isActive: boolean;
 
-  @ManyToMany(() => Category, category => category.products, ) // Define a Many-to-Many relationship with Category
+  @ManyToMany(() => Category, category => category.products,) // Define a Many-to-Many relationship with Category
   @JoinTable({
     name: "products_categories", // table name for the junction table of this relation
     joinColumn: {
@@ -60,6 +60,11 @@ export class Product {
   categories: Category[]; // This will hold the related categories
 
   // Define a Many-to-One relationship with User
-  @ManyToOne(() => Store, (store) => store.products, { onDelete: "CASCADE", cascade: true })
+  @ManyToOne(() => Store, (store) => store.products,
+    {
+      onDelete: "CASCADE",
+      cascade: true,
+      nullable: false
+    })
   store: Store;
 }
