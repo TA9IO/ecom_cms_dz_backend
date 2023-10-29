@@ -1,26 +1,69 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
 import { CreateCategoryDto } from './dto/create-category.dto';
 import { UpdateCategoryDto } from './dto/update-category.dto';
+import { User } from 'src/users/entities/user.entity';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { Category } from './entities/category.entity';
 
 @Injectable()
 export class CategoriesService {
-  create(createCategoryDto: CreateCategoryDto) {
-    return 'This action adds a new category';
+  constructor(@InjectRepository(Category) private readonly repo: Repository<Category>) { }
+
+
+  async create(createCategoryDto: CreateCategoryDto, CurrentUser: User) {
+    const category = this.repo.create(createCategoryDto);
+    await this.repo.save(category);
+    return category;
   }
 
-  findAll() {
-    return `This action returns all categories`;
+
+  async findAll() {
+    const categories = await this.repo.find(); // Assuming that this.repo is your repository for the 'Category' entity
+    return categories;
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} category`;
+  async findOne(id: string) {
+    const category = await this.repo.findOneBy({
+        id
+    });
+    if (!category) {
+      return `Caretegory with ID ${id} not found`
+    }
+    return category
   }
 
-  update(id: number, updateCategoryDto: UpdateCategoryDto) {
-    return `This action updates a #${id} category`;
+  async update(id: string, updateCategoryDto: UpdateCategoryDto) {
+    const category = await this.repo.findOneBy({
+      id: id // where id is your column name
+  })
+  
+    if (!category) {
+      throw new NotFoundException(`Category with ID ${id} not found`);
+    }
+  
+    // Update the category with the new data from updateCategoryDto
+    this.repo.merge(category, updateCategoryDto);
+    const updatedCategory = await this.repo.save(category);
+  
+    return updatedCategory;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} category`;
+  async remove(id: string) {
+    const category = await this.repo.findOneBy({
+      id: id // where id is your column name
+  })
+  
+    if (!category) {
+      throw new NotFoundException(`Category with ID ${id} not found`);
+    }
+  
+    const deleteResult = await this.repo.delete(id);
+  
+    if (deleteResult.affected === 1) {
+      return `Category with ID ${id} has been deleted`;
+    } else {
+      throw new InternalServerErrorException(`Failed to delete category with ID ${id}`);
+    }
   }
 }

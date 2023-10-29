@@ -1,4 +1,9 @@
-import { IsString, IsNumber, IsNotEmpty, IsArray, IsOptional, IsPositive, IsUrl, IsDateString, IsBoolean } from 'class-validator';
+import { Type } from 'class-transformer';
+import { IsString, IsNumber, IsNotEmpty, IsArray, IsOptional, IsPositive, IsUrl, IsDateString, IsBoolean, isUUID, IsUUID, Validate } from 'class-validator';
+import { UUID } from 'crypto';
+import { Category } from 'src/categories/entities/category.entity';
+import { IsArrayExist } from 'src/utils/validators/is-array-exists.validator';
+import { IsExist } from 'src/utils/validators/is-exists.validator';
 
 export class CreateProductDto {
   @IsString()
@@ -14,11 +19,6 @@ export class CreateProductDto {
   @IsNotEmpty()
   description: string;
 
-//   @IsArray()
-//   @IsString({ each: true })
-//   @IsNotEmpty({ each: true })
-//   tags: string[];
-
   @IsNumber()
   @IsOptional()
   @IsPositive()
@@ -32,4 +32,10 @@ export class CreateProductDto {
   @IsBoolean()
   @IsOptional()
   isActive: boolean;
+
+  @IsArray()
+  @IsUUID("all",{each:true})
+  @IsNotEmpty({ each: true }) // Each item in the array should not be empty
+  categories: Category[]; // Array of categories
+
 }

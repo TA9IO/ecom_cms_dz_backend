@@ -1,15 +1,37 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { In, Repository } from 'typeorm';
+import { Product } from './entities/product.entity';
+import { User } from 'src/users/entities/user.entity';
 
 @Injectable()
 export class ProductsService {
-  create(createProductDto: CreateProductDto) {
-    return 'This action adds a new product';
+  constructor(@InjectRepository(Product) private readonly repo: Repository<Product>) { }
+
+  
+  async create(createProductDto: CreateProductDto, CurrentUser: User) {
+    const product = this.repo.create(createProductDto);
+    // Iterate through the array of category UUIDs
+    //@ts-ignore
+    product.categories = createProductDto.categories.map((cat) => {
+      return {
+        id: cat
+      }
+    })
+    try {
+      await this.repo.save(product);
+      return {product};
+    } catch (error) {
+      throw  new BadRequestException("Something bad happened")
+      
+    }
   }
 
-  findAll() {
-    return `This action returns all products`;
+  async findAll() {
+    const product = await this.repo.find(); // Assuming that this.repo is your repository for the 'Category' entity
+    return product;
   }
 
   findOne(id: number) {

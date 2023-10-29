@@ -15,6 +15,8 @@ export class Category {
   @UpdateDateColumn()
   updatedAt: Date;
   
-  @ManyToMany(() => Product, product => product.categories) // Define the Many-to-Many relationship with Product
-    products: Product[]; // This will hold the related products
+  @ManyToMany(() => Product, product => product.categories, {onDelete: 'CASCADE'}) // Define a Many-to-Many relationship with Category
+  products: Product[]
+  
+
 }
