@@ -2,23 +2,21 @@ import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, ParseUUID
 import { ProductsService } from './products.service';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
-import { LocalAuthGuard } from 'src/auth/guards/local-auth.guard';
 import { CurrentUser } from 'src/users/decorators/current-user.decorators';
 import { User } from 'src/users/entities/user.entity';
 import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
-import { CategoriesService } from 'src/categories/categories.service';
-import { ParseIntPipe } from '@nestjs/common';
+
+
 @Controller('products')
 export class ProductsController {
   constructor(
   private readonly productsService: ProductsService,
-  private readonly categoriesService: CategoriesService
   
   ) {}
   
   @UseGuards(JwtAuthGuard)
   @Post()
-  create(@Body() createProductDto: CreateProductDto,  categories,  @CurrentUser() CurrentUser: User) {
+  create(@Body() createProductDto: CreateProductDto,  @CurrentUser() CurrentUser: User) {
 
       
       return this.productsService.create(createProductDto, CurrentUser);

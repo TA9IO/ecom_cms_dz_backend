@@ -39,6 +39,7 @@ export class Store {
     // Define a Many-to-One relationship with User
     @ManyToOne(() => User, (user) => user.stores, {onDelete: "CASCADE"})
     user: User;
+    
     @OneToMany(() => Product, (product) => product.store)
     products: Product[]; // Define the One-to-Many relationship
 }
