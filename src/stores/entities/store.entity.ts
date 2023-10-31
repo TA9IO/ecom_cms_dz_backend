@@ -1,3 +1,4 @@
+import { Category } from 'src/categories/entities/category.entity';
 import { Product } from 'src/products/entities/product.entity';
 import { User } from 'src/users/entities/user.entity';
 import {
@@ -36,10 +37,13 @@ export class Store {
     @UpdateDateColumn()
     updatedAt: Date;
 
-    // Define a Many-to-One relationship with User
+    // Define a Many-to-One relationship with User 
     @ManyToOne(() => User, (user) => user.stores, {onDelete: "CASCADE"})
     user: User;
     
     @OneToMany(() => Product, (product) => product.store)
     products: Product[]; // Define the One-to-Many relationship
+    
+    @OneToMany(() => Category, (category) => category.store)
+    category: Category[]; // Define the One-to-Many relationship
 }
