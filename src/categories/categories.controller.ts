@@ -3,27 +3,27 @@ import { CategoriesService } from './categories.service';
 import { CreateCategoryDto } from './dto/create-category.dto';
 import { UpdateCategoryDto } from './dto/update-category.dto';
 import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
-import { UseGuards } from '@nestjs/common/decorators';
+import { Query, UseGuards } from '@nestjs/common/decorators';
 import { CurrentUser } from 'src/users/decorators/current-user.decorators';
 import { User } from 'src/users/entities/user.entity';
 
 @Controller('categories')
 export class CategoriesController {
-  constructor(private readonly categoriesService: CategoriesService) {}
+  constructor(private readonly categoriesService: CategoriesService) { }
 
   @UseGuards(JwtAuthGuard)
   @Post()
-  create(@Body() createCategoryDto: CreateCategoryDto, @CurrentUser() CurrentUser: User) {
+  create( @Body() createCategoryDto: CreateCategoryDto, @CurrentUser() CurrentUser: User) {
     return this.categoriesService.create(createCategoryDto, CurrentUser);
   }
 
-  @Get()
-  findAll() {
-    return this.categoriesService.findAll();
+  @Get(':id')
+  findAll(@Query() query,@Param('id', new ParseUUIDPipe()) id: string) {
+    return this.categoriesService.findAllByStore(id, query);
   }
 
   @Get(':id')
-  findOne(@Param('id', new ParseUUIDPipe()) id :string) {
+  findOne(@Param('id', new ParseUUIDPipe()) id: string) {
     return this.categoriesService.findOne(id);
   }
 

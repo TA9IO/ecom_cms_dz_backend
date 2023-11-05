@@ -10,22 +10,22 @@ import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
 @Controller('products')
 export class ProductsController {
   constructor(
-  private readonly productsService: ProductsService,
-  
-  ) {}
-  
+    private readonly productsService: ProductsService,
+
+  ) { }
+
   @UseGuards(JwtAuthGuard)
   @Post()
-  create(@Body() createProductDto: CreateProductDto,  @CurrentUser() CurrentUser: User) {
+  create(@Body() createProductDto: CreateProductDto, @CurrentUser() CurrentUser: User) {
 
-      
-      return this.productsService.create(createProductDto, CurrentUser);
+
+    return this.productsService.create(createProductDto, CurrentUser);
 
   }
 
-  @Get()
-  findAll() {
-    return this.productsService.findAll();
+  @Get(':id')
+  findAll(@Param('id', new ParseUUIDPipe()) id: string) {
+    return this.productsService.findAllByStore(id);
   }
 
   @Get(':id')

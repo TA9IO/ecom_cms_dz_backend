@@ -18,14 +18,27 @@ export class CategoriesService {
   }
 
 
-  async findAll() {
-    const categories = await this.repo.find(); // Assuming that this.repo is your repository for the 'Category' entity
-    return categories;
+  async findAllByStore(id: string, query) {
+    
+    const { page } = query;
+    const perPage = 5; // Default items per page
+
+    const skip = (page - 1) * perPage; // Calculate the number of items to skip
+    const take = perPage; // Number of items to return per page
+    
+    const store = this.repo
+      .createQueryBuilder('category')
+      .where('category.storeId = :id', { id })
+      .skip(skip)
+      .take(take)
+      .getMany();
+
+    return store;
   }
 
   async findOne(id: string) {
     const category = await this.repo.findOneBy({
-        id
+      id
     });
     if (!category) {
       return `Caretegory with ID ${id} not found`
@@ -36,30 +49,30 @@ export class CategoriesService {
   async update(id: string, updateCategoryDto: UpdateCategoryDto) {
     const category = await this.repo.findOneBy({
       id: id // where id is your column name
-  })
-  
+    })
+
     if (!category) {
       throw new NotFoundException(`Category with ID ${id} not found`);
     }
-  
+
     // Update the category with the new data from updateCategoryDto
     this.repo.merge(category, updateCategoryDto);
     const updatedCategory = await this.repo.save(category);
-  
+
     return updatedCategory;
   }
 
   async remove(id: string) {
     const category = await this.repo.findOneBy({
       id: id // where id is your column name
-  })
-  
+    })
+
     if (!category) {
       throw new NotFoundException(`Category with ID ${id} not found`);
     }
-  
+
     const deleteResult = await this.repo.delete(id);
-  
+
     if (deleteResult.affected === 1) {
       return `Category with ID ${id} has been deleted`;
     } else {

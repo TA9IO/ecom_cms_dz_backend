@@ -30,9 +30,13 @@ export class ProductsService {
     }
   }
 
-  async findAll() {
-    const product = await this.repo.find(); // Assuming that this.repo is your repository for the 'Category' entity
-    return product;
+  async findAllByStore(id: string) {
+    const store = this.repo
+      .createQueryBuilder('products')
+      .where('products.storeId = :id', { id })
+      .getMany();
+
+      return store;
   }
 
   findOne(id: number) {
