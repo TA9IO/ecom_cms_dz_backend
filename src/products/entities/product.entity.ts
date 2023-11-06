@@ -48,14 +48,14 @@ export class Product {
   @ManyToMany(() => Category, category => category.products,) // Define a Many-to-Many relationship with Category
   @JoinTable({
     name: "products_categories", // table name for the junction table of this relation
-    joinColumn: {
-      name: "product",
-      referencedColumnName: "id"
-    },
-    inverseJoinColumn: {
-      name: "category",
-      referencedColumnName: "id"
-    }
+    // joinColumn: {
+    //   name: "product",
+    //   referencedColumnName: "id"
+    // },
+    // inverseJoinColumn: {
+    //   name: "category",
+    //   referencedColumnName: "id"
+    // }
   }) // Create the join table in the database
   categories: Category[]; // This will hold the related categories
 

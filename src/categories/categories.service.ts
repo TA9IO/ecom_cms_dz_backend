@@ -19,21 +19,30 @@ export class CategoriesService {
 
 
   async findAllByStore(id: string, query) {
-    
+  console.log(query)
     const { page } = query;
     const perPage = 5; // Default items per page
 
     const skip = (page - 1) * perPage; // Calculate the number of items to skip
     const take = perPage; // Number of items to return per page
-    
-    const store = this.repo
-      .createQueryBuilder('category')
-      .where('category.storeId = :id', { id })
-      .skip(skip)
-      .take(take)
-      .getMany();
 
-    return store;
+    // Query the database with pagination
+    const [category, totalCount] = await Promise.all([
+      this.repo
+        .createQueryBuilder('category')
+        .where('category.storeId = :id', { id })
+        .skip(skip)
+        .take(take)
+        .getMany(),
+      this.repo
+        .createQueryBuilder('category')
+        .where('category.storeId = :id', { id })
+        .getCount(),
+    ]);
+
+    const pageCount = Math.ceil(totalCount / perPage);
+
+    return { data: category, pageCount};
   }
 
   async findOne(id: string) {
