@@ -2,13 +2,16 @@ import { Injectable, InternalServerErrorException, NotFoundException } from '@ne
 import { CreateCategoryDto } from './dto/create-category.dto';
 import { UpdateCategoryDto } from './dto/update-category.dto';
 import { User } from 'src/users/entities/user.entity';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { InjectDataSource, InjectRepository } from '@nestjs/typeorm';
+import { DataSource, Repository } from 'typeorm';
 import { Category } from './entities/category.entity';
 
 @Injectable()
 export class CategoriesService {
-  constructor(@InjectRepository(Category) private readonly repo: Repository<Category>) { }
+  constructor(
+    @InjectRepository(Category) private readonly repo: Repository<Category>,
+    @InjectDataSource() private dataSource: DataSource,
+  ) { }
 
 
   async create(createCategoryDto: CreateCategoryDto, CurrentUser: User) {
@@ -19,7 +22,7 @@ export class CategoriesService {
 
 
   async findAllByStore(id: string, query) {
-  console.log(query)
+    console.log(query)
     const { page } = query;
     const perPage = 5; // Default items per page
 
@@ -38,11 +41,13 @@ export class CategoriesService {
         .createQueryBuilder('category')
         .where('category.storeId = :id', { id })
         .getCount(),
+        
+        
     ]);
 
     const pageCount = Math.ceil(totalCount / perPage);
 
-    return { data: category, pageCount};
+    return { data: category, pageCount };
   }
 
   async findOne(id: string) {
@@ -53,6 +58,19 @@ export class CategoriesService {
       return `Caretegory with ID ${id} not found`
     }
     return category
+  }
+  async categoryProductsCount(id: string) {
+    const count = await this.dataSource
+      .getRepository('products_categories')
+      .count(
+        {
+          where: {
+            categoryId: id
+          }
+        }
+      )
+
+    return count
   }
 
   async update(id: string, updateCategoryDto: UpdateCategoryDto) {

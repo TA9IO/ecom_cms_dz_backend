@@ -17,23 +17,23 @@ export class CategoriesController {
     return this.categoriesService.create(createCategoryDto, CurrentUser);
   }
 
+  
+  @Get('/category/:id')
+  findOne(@Param('id', new ParseUUIDPipe()) id: string) {
+    return this.categoriesService.categoryProductsCount(id);
+  }
   @Get(':id')
   findAll(@Query() query,@Param('id', new ParseUUIDPipe()) id: string) {
     return this.categoriesService.findAllByStore(id, query);
   }
 
-  @Get(':id')
-  findOne(@Param('id', new ParseUUIDPipe()) id: string) {
-    return this.categoriesService.findOne(id);
-  }
+  // @Patch(':id')
+  // update(@Param('id', new ParseUUIDPipe()) id: string, @Body() updateCategoryDto: UpdateCategoryDto) {
+  //   return this.categoriesService.update(id, updateCategoryDto);
+  // }
 
-  @Patch(':id')
-  update(@Param('id', new ParseUUIDPipe()) id: string, @Body() updateCategoryDto: UpdateCategoryDto) {
-    return this.categoriesService.update(id, updateCategoryDto);
-  }
-
-  @Delete(':id')
-  remove(@Param('id', new ParseUUIDPipe()) id: string) {
-    return this.categoriesService.remove(id);
-  }
+  // @Delete(':id')
+  // remove(@Param('id', new ParseUUIDPipe()) id: string) {
+  //   return this.categoriesService.remove(id);
+  // }
 }
