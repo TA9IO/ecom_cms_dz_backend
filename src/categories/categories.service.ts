@@ -36,6 +36,7 @@ export class CategoriesService {
         .where('category.storeId = :id', { id })
         .skip(skip)
         .take(take)
+        .orderBy("category.createdAt", "DESC")
         .getMany(),
       this.repo
         .createQueryBuilder('category')
