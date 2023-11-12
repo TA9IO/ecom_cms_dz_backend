@@ -13,27 +13,29 @@ export class CategoriesController {
 
   @UseGuards(JwtAuthGuard)
   @Post()
-  create( @Body() createCategoryDto: CreateCategoryDto, @CurrentUser() CurrentUser: User) {
+  create(@Body() createCategoryDto: CreateCategoryDto, @CurrentUser() CurrentUser: User) {
     return this.categoriesService.create(createCategoryDto, CurrentUser);
   }
 
-  
+
   @Get('/category/:id')
   findOne(@Param('id', new ParseUUIDPipe()) id: string) {
     return this.categoriesService.categoryProductsCount(id);
   }
   @Get(':id')
-  findAll(@Query() query,@Param('id', new ParseUUIDPipe()) id: string) {
+  findAll(@Query() query, @Param('id', new ParseUUIDPipe()) id: string) {
     return this.categoriesService.findAllByStore(id, query);
   }
 
-  // @Patch(':id')
-  // update(@Param('id', new ParseUUIDPipe()) id: string, @Body() updateCategoryDto: UpdateCategoryDto) {
-  //   return this.categoriesService.update(id, updateCategoryDto);
-  // }
-
-  // @Delete(':id')
-  // remove(@Param('id', new ParseUUIDPipe()) id: string) {
-  //   return this.categoriesService.remove(id);
-  // }
+  @UseGuards(JwtAuthGuard)
+  @Patch(':id')
+  update(@Param('id', new ParseUUIDPipe()) id: string, @Body() updateCategoryDto: UpdateCategoryDto) {
+    return this.categoriesService.update(id, updateCategoryDto);
+  }
+  @UseGuards(JwtAuthGuard)
+  @Delete('/:id')
+  remove(@Param('id', new ParseUUIDPipe()) id: string, @Body() body) {
+  console.log(body)
+    return this.categoriesService.remove(id);
+  }
 }
