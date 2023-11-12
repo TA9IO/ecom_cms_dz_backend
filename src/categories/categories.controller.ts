@@ -34,8 +34,7 @@ export class CategoriesController {
   }
   @UseGuards(JwtAuthGuard)
   @Delete('/:id')
-  remove(@Param('id', new ParseUUIDPipe()) id: string, @Body() body) {
-  console.log(body)
+  remove(@Param('id', new ParseUUIDPipe()) id: string) {
     return this.categoriesService.remove(id);
   }
 }

@@ -102,7 +102,7 @@ export class CategoriesService {
     const deleteResult = await this.repo.delete(id);
 
     if (deleteResult.affected === 1) {
-      return `Category with ID ${id} has been deleted`;
+      return category
     } else {
       throw new InternalServerErrorException(`Failed to delete category with ID ${id}`);
     }
