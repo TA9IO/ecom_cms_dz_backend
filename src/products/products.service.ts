@@ -30,13 +30,34 @@ export class ProductsService {
     }
   }
 
-  async findAllByStore(id: string) {
-    const store = this.repo
-      .createQueryBuilder('products')
-      .where('products.storeId = :id', { id })
-      .getMany();
+  async findAllByStore(id: string, query: {page: number}) {
+    console.log(query)
+    const { page } = query;
+    const perPage = 5; // Default items per page
 
-      return store;
+    const skip = (page - 1) * perPage; // Calculate the number of items to skip
+    const take = perPage; // Number of items to return per page
+
+    // Query the database with pagination
+    const [products, totalCount] = await Promise.all([
+      this.repo
+        .createQueryBuilder('products')
+        .where('products.storeId = :id', { id })
+        .skip(skip)
+        .take(take)
+        .orderBy("products.createdAt", "DESC")
+        .getMany(),
+      this.repo
+        .createQueryBuilder('products')
+        .where('products.storeId = :id', { id })
+        .getCount(),
+        
+        
+    ]);
+
+    const pageCount = Math.ceil(totalCount / perPage);
+
+    return { data: products, pageCount };
   }
 
   findOne(id: number) {

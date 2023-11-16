@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, ParseUUIDPipe } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, ParseUUIDPipe, Query } from '@nestjs/common';
 import { ProductsService } from './products.service';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
@@ -17,21 +17,18 @@ export class ProductsController {
   @UseGuards(JwtAuthGuard)
   @Post()
   create(@Body() createProductDto: CreateProductDto, @CurrentUser() CurrentUser: User) {
-
-
     return this.productsService.create(createProductDto, CurrentUser);
-
   }
 
   @Get(':id')
-  findAll(@Param('id', new ParseUUIDPipe()) id: string) {
-    return this.productsService.findAllByStore(id);
+  findAll(@Query() query, @Param('id', new ParseUUIDPipe()) id: string) {
+    return this.productsService.findAllByStore(id, query);
   }
 
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.productsService.findOne(+id);
-  }
+  // @Get(':id')
+  // findOne(@Param('id') id: string) {
+  //   return this.productsService.findOne(+id);
+  // }
 
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateProductDto: UpdateProductDto) {
