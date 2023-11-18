@@ -24,7 +24,7 @@ export class CategoriesService {
   async findAllByStore(id: string, query) {
     console.log(query)
     const { page } = query;
-    const perPage = 5; // Default items per page
+    const perPage = 5; // Default items per page 
 
     const skip = (page - 1) * perPage; // Calculate the number of items to skip
     const take = perPage; // Number of items to return per page

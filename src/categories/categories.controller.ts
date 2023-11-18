@@ -16,12 +16,12 @@ export class CategoriesController {
   create(@Body() createCategoryDto: CreateCategoryDto, @CurrentUser() CurrentUser: User) {
     return this.categoriesService.create(createCategoryDto, CurrentUser);
   }
-
-
+  
   @Get('/category/:id')
   findOne(@Param('id', new ParseUUIDPipe()) id: string) {
     return this.categoriesService.categoryProductsCount(id);
   }
+  
   @Get(':id')
   findAll(@Query() query, @Param('id', new ParseUUIDPipe()) id: string) {
     return this.categoriesService.findAllByStore(id, query);

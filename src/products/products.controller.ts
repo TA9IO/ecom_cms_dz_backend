@@ -35,8 +35,9 @@ export class ProductsController {
     return this.productsService.update(+id, updateProductDto);
   }
 
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.productsService.remove(+id);
+  @UseGuards(JwtAuthGuard)
+  @Delete('/:id')
+  remove(@Param('id', new ParseUUIDPipe()) id: string) {
+    return this.productsService.remove(id);
   }
 }
