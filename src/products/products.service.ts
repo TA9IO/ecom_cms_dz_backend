@@ -1,16 +1,19 @@
 import { BadRequestException, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
-import { InjectRepository } from '@nestjs/typeorm';
-import { In, Repository } from 'typeorm';
+import { InjectDataSource, InjectRepository } from '@nestjs/typeorm';
+import { DataSource, In, Repository } from 'typeorm';
 import { Product } from './entities/product.entity';
 import { User } from 'src/users/entities/user.entity';
 
 @Injectable()
 export class ProductsService {
-  constructor(@InjectRepository(Product) private readonly repo: Repository<Product>) { }
+  constructor(
+    @InjectRepository(Product) private readonly repo: Repository<Product>,
+    @InjectDataSource() private dataSource: DataSource,
+  ) { }
 
-  
+
   async create(createProductDto: CreateProductDto, CurrentUser: User) {
     const product = this.repo.create(createProductDto);
     // Iterate through the array of category UUIDs
@@ -22,15 +25,15 @@ export class ProductsService {
     })
     try {
       await this.repo.save(product);
-      return {product};
+      return { product };
     } catch (error) {
-      
-      throw  new BadRequestException("Something bad happened",)
-      
+
+      throw new BadRequestException("Something bad happened",)
+
     }
   }
 
-  async findAllByStore(id: string, query: {page: number}) {
+  async findAllByStore(id: string, query: { page: number }) {
     console.log(query)
     const { page } = query;
     const perPage = 5; // Default items per page
@@ -42,6 +45,7 @@ export class ProductsService {
     const [products, totalCount] = await Promise.all([
       this.repo
         .createQueryBuilder('products')
+        .leftJoinAndSelect('products.categories', 'categories',)
         .where('products.storeId = :id', { id })
         .skip(skip)
         .take(take)
@@ -51,8 +55,8 @@ export class ProductsService {
         .createQueryBuilder('products')
         .where('products.storeId = :id', { id })
         .getCount(),
-        
-        
+
+
     ]);
 
     const pageCount = Math.ceil(totalCount / perPage);
@@ -60,12 +64,33 @@ export class ProductsService {
     return { data: products, pageCount };
   }
 
+  // async findProductCategories(id: string) {
+  //   const count = await this.repo
+  //     .createQueryBuilder("products")
+  //     .leftJoinAndSelect("products.categories", "category")
+  //     .where("products.id = :id", { id })
+  //     .getMany();
+  //   return count
+  // }
+
   findOne(id: number) {
     return `This action returns a #${id} product`;
   }
 
-  update(id: number, updateProductDto: UpdateProductDto) {
-    return `This action updates a #${id} product`;
+  async update(id: string, updateProductDto: UpdateProductDto) {
+    const product = await this.repo.findOneBy({
+      id: id // where id is your column name
+    })
+
+    if (!product) {
+      throw new NotFoundException(`Product with ID ${id} not found`);
+    }
+
+    // Update the product with the new data from updateProductDto
+    this.repo.merge(product, updateProductDto);
+    const updatedProduct = await this.repo.save(product);
+
+    return updatedProduct;
   }
 
   async remove(id: string) {
