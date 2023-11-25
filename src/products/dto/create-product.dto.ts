@@ -1,5 +1,5 @@
 import { Type } from 'class-transformer';
-import { IsString, IsNumber, IsNotEmpty, IsArray, IsOptional, IsPositive, IsUrl, IsDateString, IsBoolean, isUUID, IsUUID, Validate } from 'class-validator';
+import { IsString, IsNumber, IsNotEmpty, IsArray, IsOptional, IsPositive, IsUrl, IsDateString, IsBoolean, isUUID, IsUUID, Validate, isNotEmpty } from 'class-validator';
 import { UUID } from 'crypto';
 import { Category } from 'src/categories/entities/category.entity';
 import { Store } from 'src/stores/entities/store.entity';
@@ -11,28 +11,65 @@ export class CreateProductDto {
   @IsNotEmpty()
   name: string;
 
-  @IsNumber()
-  @IsNotEmpty()
-  @IsPositive()
-  price: number;
-
   @IsString()
   @IsNotEmpty()
   description: string;
 
+  //price
+  @IsNumber()
+  @IsNotEmpty()
+  @IsPositive()
+  price: number;
+  
+  @IsNumber()
+  @IsNotEmpty()
+  @IsPositive()
+  @IsOptional()
+  purchasePrice?: number //optional
+  
+  @IsNumber()
+  @IsNotEmpty()
+  @IsPositive()
+  @IsOptional()
+  compareAtPrice?: number //optional
+  // Storage details
+
+  @IsBoolean()
+  @IsNotEmpty()
+  infiniteStorage: boolean;
+
+
   @IsNumber()
   @IsOptional()
   @IsPositive()
-  stock: number;
+  @IsOptional()
+  stock?: number; //optional
+
+  // Storage details
+  @IsString()
+  @IsNotEmpty()
+  @IsOptional()
+  SKU?: string; //optional
 
   @IsString()
+  @IsNotEmpty()
   @IsOptional()
+  barcode?: string; //optional
+
+  @IsNumber()
+  @IsPositive()
+  @IsOptional()
+  weight?: number; //optional
+
+
+  @IsString()
   @IsUrl()
-  imageUrl: string;
+  @IsOptional()
+  imageUrl: string; //optional
 
   @IsBoolean()
   @IsOptional()
-  isActive: boolean;
+  isActive: boolean; //optional
 
   @IsArray()
   @IsUUID("all",{each:true})

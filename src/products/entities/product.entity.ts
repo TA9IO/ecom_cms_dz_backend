@@ -21,27 +21,49 @@ export class Product {
   @Column()
   name: string;
 
-  @Column({ type: 'float' })
-  price: number;
-
   @Column()
   description: string;
 
-  // @Column('simple-array', { default: [] })
-  // tags: string[];
+  //price
+  @Column({ type: 'float' })
+  price: number;
+
+  @Column( {nullable: true} ) // Adjust the type based on your requirements
+  purchasePrice: number ;
+
+  @Column({ nullable: true }) // Adjust the type based on your requirements
+  compareAtPrice: number;
+
+  // Storage details
+  @Column('boolean', { default: true }) // Adjust the type based on your requirements
+  infiniteStorage: boolean;
 
   @Column({ type: 'int', default: 0 })
   stock: number;
 
+  // Storage details
+  @Column({ nullable: true })
+  SKU: string;
+
+  @Column({ nullable: true })
+  barcode: string;
+
+  @Column({ type: 'float', nullable: true}) // Adjust the type based on your requirements
+  weight: number;
+  
+  //images
   @Column({ type: 'text', nullable: true })
   imageUrl: string | null;
 
+
+  //dates
   @CreateDateColumn()
   createdAt: Date;
 
   @UpdateDateColumn()
   updatedAt: Date;
-
+  
+  //active
   @Column({ type: 'boolean', default: true })
   isActive: boolean;
 
