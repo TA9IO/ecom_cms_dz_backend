@@ -38,7 +38,7 @@ export class Product {
   @Column('boolean', { default: true }) // Adjust the type based on your requirements
   infiniteStorage: boolean;
 
-  @Column({ type: 'int', default: 0 })
+pe: 'int', nullable:true })
   stock: number;
 
   // Storage details

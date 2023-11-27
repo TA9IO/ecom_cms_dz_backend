@@ -16,13 +16,13 @@ export class ProductsService {
 
   async create(createProductDto: CreateProductDto, CurrentUser: User) {
     const product = this.repo.create(createProductDto);
-    // Iterate through the array of category UUIDs
-    //@ts-ignore
-    product.categories = createProductDto.categories.map((cat) => {
-      return {
-        id: cat
-      }
-    })
+
+    // product.categories = createProductDto.categories.map((cat) => {
+    //   return {
+    //     id: cat
+    //   }
+      
+    // })
     try {
       await this.repo.save(product);
       return { product };

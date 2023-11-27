@@ -1,5 +1,5 @@
 import { Type } from 'class-transformer';
-import { IsString, IsNumber, IsNotEmpty, IsArray, IsOptional, IsPositive, IsUrl, IsDateString, IsBoolean, isUUID, IsUUID, Validate, isNotEmpty } from 'class-validator';
+import { IsString, IsNumber, IsNotEmpty, IsArray, IsOptional, IsPositive, IsUrl, IsDateString, IsBoolean, isUUID, IsUUID, Validate, isNotEmpty, ValidateNested } from 'class-validator';
 import { UUID } from 'crypto';
 import { Category } from 'src/categories/entities/category.entity';
 import { Store } from 'src/stores/entities/store.entity';
@@ -71,10 +71,12 @@ export class CreateProductDto {
   @IsOptional()
   isActive: boolean; //optional
 
+  // @IsArray()
+  // @IsUUID("all",{each:true})
+  // @IsNotEmpty({ each: true }) // Each item in the array should not be empty
+  // categories: Category[]; // Array of categories
   @IsArray()
-  @IsUUID("all",{each:true})
-  @IsNotEmpty({ each: true }) // Each item in the array should not be empty
-  categories: Category[]; // Array of categories
+  categories: Category[];
   
   @IsString()
   @IsUUID("all")
