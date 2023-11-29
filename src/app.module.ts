@@ -7,6 +7,7 @@ import { DataSource, DataSourceOptions } from 'typeorm';
 import { StoresModule } from './stores/stores.module';
 import { ProductsModule } from './products/products.module';
 import { CategoriesModule } from './categories/categories.module';
+import { OrdersModule } from './orders/orders.module';
 @Module({
   imports: [
     UsersModule,
@@ -35,7 +36,8 @@ import { CategoriesModule } from './categories/categories.module';
     }),
     StoresModule,
     ProductsModule,
-    CategoriesModule
+    CategoriesModule,
+    OrdersModule
   ],
   controllers: [],
   providers: [],

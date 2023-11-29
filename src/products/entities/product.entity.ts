@@ -1,4 +1,5 @@
 import { Category } from 'src/categories/entities/category.entity';
+import { Order } from 'src/orders/entities/order.entity';
 import { Store } from 'src/stores/entities/store.entity';
 import {
   Entity,
@@ -10,6 +11,8 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
   ManyToOne,
+  JoinColumn,
+  OneToMany,
 } from 'typeorm';
 //   import { Category } from './category.entity'; // Import the Category entity
 
@@ -37,8 +40,8 @@ export class Product {
   // Storage details
   @Column('boolean', { default: true }) // Adjust the type based on your requirements
   infiniteStorage: boolean;
-
-pe: 'int', nullable:true })
+  
+  @Column({ type: 'int', nullable:true })
   stock: number;
 
   // Storage details
@@ -89,4 +92,7 @@ pe: 'int', nullable:true })
       nullable: false
     })
   store: Store;
+  
+  @OneToMany(() => Order, (order) => order.product)
+  orders: Order[];
 }
