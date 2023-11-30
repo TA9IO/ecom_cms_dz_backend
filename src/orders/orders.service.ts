@@ -1,26 +1,102 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { UpdateOrderDto } from './dto/update-order.dto';
+import { InjectDataSource, InjectRepository } from '@nestjs/typeorm';
+import { Order } from './entities/order.entity';
+import { DataSource, Repository } from 'typeorm';
 
 @Injectable()
 export class OrdersService {
-  create(createOrderDto: CreateOrderDto) {
-    return 'This action adds a new order';
+
+  constructor(
+    @InjectRepository(Order) private readonly repo: Repository<Order>,
+    @InjectDataSource() private dataSource: DataSource,
+  ) { }
+
+  async create(createOrderDto: CreateOrderDto,) {
+
+    const order = this.repo.create(createOrderDto);
+    try {
+      await this.repo.save(order);
+      return { order };
+    } catch (error) {
+
+      throw new BadRequestException("Something bad happened",)
+
+    }
+
   }
 
-  findAll() {
-    return `This action returns all orders`;
+  async findAllByStore(id: string, status: string, page: number) {
+
+    const perPage = 5; // Default items per page
+
+    const skip = (page - 1) * perPage; // Calculate the number of items to skip
+    const take = perPage; // Number of items to return per page
+
+    // Query the database with pagination
+    const queryBuilder = this.repo.createQueryBuilder('order')
+      .where('order.productId = :id', { id });
+
+    // Conditionally add the status filter
+    if (status) {
+      queryBuilder.andWhere('order.status = :status', { status });
+    }
+
+    // Query the database with pagination
+    const [orders, totalCount] = await Promise.all([
+      queryBuilder
+        .skip(skip || 0)
+        .take(take)
+        .orderBy("order.createdAt", "DESC")
+        .getMany(),
+      queryBuilder
+        .getCount(),
+
+
+    ]);
+
+    const pageCount = Math.ceil(totalCount / perPage);
+
+    return { data: orders, totalCount };
+    // return  {id, page , status}
   }
 
   findOne(id: number) {
     return `This action returns a #${id} order`;
   }
 
-  update(id: number, updateOrderDto: UpdateOrderDto) {
-    return `This action updates a #${id} order`;
+  async update(id: number, updateOrderDto: UpdateOrderDto) {
+    const order = await this.repo.findOneBy({
+      id: id // where id is your column name
+    })
+
+    if (!order) {
+      throw new NotFoundException(`Product with ID ${id} not found`);
+    }
+
+    // Update the order with the new data from UpdateOrderDto
+    this.repo.merge(order, updateOrderDto);
+    const updatedProduct = await this.repo.save(order);
+
+    return updatedProduct;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} order`;
+  async remove(id: number) {
+    const order = await this.repo.findOneBy({
+      id: id // where id is your column name
+    })
+
+    if (!order) {
+      throw new NotFoundException(`order with ID ${id} not found`);
+    }
+
+    const deleteResult = await this.repo.delete(id);
+
+    if (deleteResult.affected === 1) {
+      return order
+    } else {
+      throw new InternalServerErrorException(`Failed to delete order with ID ${id}`);
+    }
   }
 }
