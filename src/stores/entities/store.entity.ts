@@ -1,4 +1,5 @@
 import { Category } from 'src/categories/entities/category.entity';
+import { Order } from 'src/orders/entities/order.entity';
 import { Product } from 'src/products/entities/product.entity';
 import { User } from 'src/users/entities/user.entity';
 import {
@@ -46,4 +47,7 @@ export class Store {
     
     @OneToMany(() => Category, (category) => category.store)
     category: Category[]; // Define the One-to-Many relationship
+    
+    @OneToMany(() => Order, (orders) => orders.store)
+    orders: Order[]; // Define the One-to-Many relationship
 }

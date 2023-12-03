@@ -22,7 +22,6 @@ export class OrdersService {
     } catch (error) {
 
       throw new BadRequestException("Something bad happened",)
-
     }
 
   }
@@ -36,7 +35,7 @@ export class OrdersService {
 
     // Query the database with pagination
     const queryBuilder = this.repo.createQueryBuilder('order')
-      .where('order.productId = :id', { id });
+      .where('order.storeId = :id', { id });
 
     // Conditionally add the status filter
     if (status) {
@@ -48,6 +47,7 @@ export class OrdersService {
       queryBuilder
         .skip(skip || 0)
         .take(take)
+        .leftJoinAndSelect("order.product", "products")
         .orderBy("order.createdAt", "DESC")
         .getMany(),
       queryBuilder
@@ -58,7 +58,7 @@ export class OrdersService {
 
     const pageCount = Math.ceil(totalCount / perPage);
 
-    return { data: orders, totalCount };
+    return { data: orders, pageCount };
     // return  {id, page , status}
   }
 

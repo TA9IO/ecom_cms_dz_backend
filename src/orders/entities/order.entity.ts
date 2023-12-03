@@ -1,6 +1,7 @@
 // Import necessary modules from TypeORM
 import { Entity, PrimaryGeneratedColumn, Column, OneToMany, ManyToOne, JoinColumn, CreateDateColumn, UpdateDateColumn } from 'typeorm';
 import { Product } from 'src/products/entities/product.entity';
+import { Store } from 'src/stores/entities/store.entity';
 
 // Define the OrderStatus enum to represent different states
 export enum OrderStatus {
@@ -56,6 +57,9 @@ export class Order {
 
     @ManyToOne(() => Product, (product) => product.orders)
     product: Product;
+    
+    @ManyToOne(() => Store, (store) => store.orders)
+    store: Store;
 
     //dates
     @CreateDateColumn()

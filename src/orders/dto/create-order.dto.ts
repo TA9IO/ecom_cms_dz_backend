@@ -1,6 +1,7 @@
 import { IsEnum, IsNotEmpty, IsNumber, IsOptional, IsString, IsBoolean, ValidateNested, IsNumberString, Length, IsUUID } from 'class-validator';
 import { Type } from 'class-transformer';
 import { Product } from 'src/products/entities/product.entity';
+import { Store } from 'src/stores/entities/store.entity';
 
 enum OrderStatus {
     ORDER_PLACED = 'ORDER_PLACED',
@@ -49,6 +50,10 @@ export class CreateOrderDto {
     @IsString()
     @IsUUID("all")
     product: Product
+
+    @IsString()
+    @IsUUID("all")
+    store: Store
 
 
 }
