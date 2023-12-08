@@ -33,36 +33,45 @@ export class ProductsService {
     }
   }
 
-  async findAllByStore(id: string, query: { page: number }) {
-    console.log(query)
-    const { page } = query;
+  async findAllByStore(id: string, query: { page: number, search?: string }) {
+    const { page, search } = query;
+  
     const perPage = 5; // Default items per page
-
+  
     const skip = (page - 1) * perPage; // Calculate the number of items to skip
     const take = perPage; // Number of items to return per page
-
-    // Query the database with pagination
+  
+  
+    const whereCondition = search
+      ? `products.name LIKE :search AND products.storeId = :id`
+      : `products.storeId = :id`;
+  
+    // Query the database with pagination and search
     const [products, totalCount] = await Promise.all([
+      // Query to get paginated products with categories and search
       this.repo
         .createQueryBuilder('products')
-        .leftJoinAndSelect('products.categories', 'categories',)
-        .where('products.storeId = :id', { id })
-        .skip(skip)
+        .leftJoinAndSelect('products.categories', 'categories')
+        .where(whereCondition, { id, search: `%${search}%` }) // Adjust the condition for search
+        .skip(skip || 0)
         .take(take)
         .orderBy("products.createdAt", "DESC")
         .getMany(),
+      
+      // Query to get the total count of products with search
       this.repo
         .createQueryBuilder('products')
-        .where('products.storeId = :id', { id })
+        .where(whereCondition, { id, search: `%${search}%` }) // Adjust the condition for search
         .getCount(),
-
-
     ]);
-
+  
+    // Calculate the number of pages
     const pageCount = Math.ceil(totalCount / perPage);
-
+  
+    // Return the result, including paginated products and page count
     return { data: products, pageCount };
   }
+  
 
   // async findProductCategories(id: string) {
   //   const count = await this.repo

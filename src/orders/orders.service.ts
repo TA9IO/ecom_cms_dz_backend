@@ -26,22 +26,21 @@ export class OrdersService {
 
   }
 
-  async findAllByStore(id: string, status: string, page: number) {
-
+  async findAllByStore(id: string, statuses: string[], page: number) {
     const perPage = 5; // Default items per page
-
+  
     const skip = (page - 1) * perPage; // Calculate the number of items to skip
     const take = perPage; // Number of items to return per page
-
+  
     // Query the database with pagination
     const queryBuilder = this.repo.createQueryBuilder('order')
       .where('order.storeId = :id', { id });
-
+  
     // Conditionally add the status filter
-    if (status) {
-      queryBuilder.andWhere('order.status = :status', { status });
+    if (statuses && statuses.length > 0) {
+      queryBuilder.andWhere('order.status IN (:...statuses)', { statuses });
     }
-
+  
     // Query the database with pagination
     const [orders, totalCount] = await Promise.all([
       queryBuilder
@@ -52,15 +51,13 @@ export class OrdersService {
         .getMany(),
       queryBuilder
         .getCount(),
-
-
     ]);
-
+  
     const pageCount = Math.ceil(totalCount / perPage);
-
+  
     return { data: orders, pageCount };
-    // return  {id, page , status}
   }
+  
 
   findOne(id: number) {
     return `This action returns a #${id} order`;
@@ -96,7 +93,7 @@ export class OrdersService {
     if (deleteResult.affected === 1) {
       return order
     } else {
-      throw new InternalServerErrorException(`Failed to delete order with ID ${id}`);
+    return deleteResult
     }
   }
 }

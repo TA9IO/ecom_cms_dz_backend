@@ -24,10 +24,10 @@ export class ProductsController {
   // findProductCategories(@Param('id', new ParseUUIDPipe()) id: string) {
   //   return this.productsService.findProductCategories(id);
   // }
-  
   @Get(':id')
   findAll(@Query() query, @Param('id', new ParseUUIDPipe()) id: string) {
-    return this.productsService.findAllByStore(id, query);
+    const { page, search } = query;
+    return this.productsService.findAllByStore(id, { page, search });
   }
 
   // @Get(':id')

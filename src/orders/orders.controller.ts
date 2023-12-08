@@ -11,6 +11,7 @@ import {
   ParseEnumPipe,
   ParseUUIDPipe,
   ParseIntPipe,
+  ParseArrayPipe,
 } from '@nestjs/common';
 import { OrdersService } from './orders.service';
 import { CreateOrderDto } from './dto/create-order.dto';
@@ -28,14 +29,16 @@ export class OrdersController {
     return this.ordersService.create(createOrderDto);
   }
 
+  @UseGuards(JwtAuthGuard)
   @Get(':id')
   findAll(
-  @Query("status", new ParseEnumPipe(OrderStatus, { optional: true })) status: string,
-  @Query("page", new ParseIntPipe({optional: true})) page: number,
-  @Param('id', new ParseUUIDPipe()) id: string)
+    @Query("status", new ParseArrayPipe({ items: String, optional: true })) statuses: string[],
+    @Query("page", new ParseIntPipe({ optional: true })) page: number,
+    @Param('id', new ParseUUIDPipe()) id: string)
   {
-    return this.ordersService.findAllByStore(id, status, page);
+    return this.ordersService.findAllByStore(id, statuses, page);
   }
+  
 
   @Get(':id')
   findOne(@Param('id') id: string) {
@@ -50,7 +53,7 @@ export class OrdersController {
 
   @UseGuards(JwtAuthGuard)
   @Delete(':id')
-  remove(@Param('id') id: string) {
+  remove(@Param('id', new ParseIntPipe()) id: string) {
     return this.ordersService.remove(+id);
   }
 }
