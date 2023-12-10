@@ -8,6 +8,7 @@ import { StoresModule } from './stores/stores.module';
 import { ProductsModule } from './products/products.module';
 import { CategoriesModule } from './categories/categories.module';
 import { OrdersModule } from './orders/orders.module';
+import { BrandsModule } from './brands/brands.module';
 @Module({
   imports: [
     UsersModule,
@@ -37,7 +38,8 @@ import { OrdersModule } from './orders/orders.module';
     StoresModule,
     ProductsModule,
     CategoriesModule,
-    OrdersModule
+    OrdersModule,
+    BrandsModule
   ],
   controllers: [],
   providers: [],
