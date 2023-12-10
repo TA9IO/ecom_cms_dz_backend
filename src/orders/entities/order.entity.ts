@@ -35,9 +35,6 @@ export class Order {
     status: OrderStatus;
 
     @Column()
-    productPrice: number
-
-    @Column()
     clientNumber: string;
     
     @Column()

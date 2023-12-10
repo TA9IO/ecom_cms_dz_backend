@@ -22,9 +22,6 @@ export class CreateOrderDto {
     @IsEnum(OrderStatus)
     status: OrderStatus;
 
-    @IsNumber()
-    productPrice: number;
-
     @IsNotEmpty()
     @IsString({ message: 'Client number must be a string or number.' })
     @IsNumberString({ no_symbols: true }, { message: 'Client number must be a valid number.' })
