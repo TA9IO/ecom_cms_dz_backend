@@ -32,6 +32,7 @@ export class CategoriesController {
   update(@Param('id', new ParseUUIDPipe()) id: string, @Body() updateCategoryDto: UpdateCategoryDto) {
     return this.categoriesService.update(id, updateCategoryDto);
   }
+  
   @UseGuards(JwtAuthGuard)
   @Delete('/:id')
   remove(@Param('id', new ParseUUIDPipe()) id: string) {

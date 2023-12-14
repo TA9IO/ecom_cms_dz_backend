@@ -28,6 +28,15 @@ export class OrdersController {
   create(@Body() createOrderDto: CreateOrderDto) {
     return this.ordersService.create(createOrderDto);
   }
+  
+  @Get('/summary')
+  async getOrdersSummary (@Query("store") store: string): Promise<any> {
+    return this.ordersService.getOrdersSummary(store);
+  }
+  @Get('/counts')
+  async getOrderCountsByMonth(@Query("store") store: string): Promise<any> {
+    return this.ordersService.getOrderCountsByMonth(store);
+  }
 
   @UseGuards(JwtAuthGuard)
   @Get(':id')
@@ -38,12 +47,7 @@ export class OrdersController {
   {
     return this.ordersService.findAllByStore(id, statuses, page);
   }
-  
 
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.ordersService.findOne(+id);
-  }
 
   @UseGuards(JwtAuthGuard)
   @Patch(':id')
