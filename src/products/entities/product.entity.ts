@@ -1,4 +1,5 @@
 import { Category } from 'src/categories/entities/category.entity';
+import { Brand } from 'src/brands/entities/brand.entity';
 import { Order } from 'src/orders/entities/order.entity';
 import { Store } from 'src/stores/entities/store.entity';
 import {
@@ -14,7 +15,6 @@ import {
   JoinColumn,
   OneToMany,
 } from 'typeorm';
-//   import { Category } from './category.entity'; // Import the Category entity
 
 @Entity('products')
 export class Product {
@@ -95,4 +95,7 @@ export class Product {
   
   @OneToMany(() => Order, (order) => order.product)
   orders: Order[];
+  
+  @ManyToOne(() => Brand, (brand) => brand.products)
+  brand: Brand[];
 }

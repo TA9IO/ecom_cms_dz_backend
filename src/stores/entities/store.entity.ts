@@ -1,3 +1,4 @@
+import { Brand } from 'src/brands/entities/brand.entity';
 import { Category } from 'src/categories/entities/category.entity';
 import { Order } from 'src/orders/entities/order.entity';
 import { Product } from 'src/products/entities/product.entity';
@@ -50,4 +51,7 @@ export class Store {
     
     @OneToMany(() => Order, (orders) => orders.store)
     orders: Order[]; // Define the One-to-Many relationship
+    
+    @OneToMany(() => Brand, (brand) => brand.store)
+    brands: Brand[]; // Define the One-to-Many relationship
 }
