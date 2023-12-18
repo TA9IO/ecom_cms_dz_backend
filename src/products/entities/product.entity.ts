@@ -14,6 +14,8 @@ import {
   ManyToOne,
   JoinColumn,
   OneToMany,
+  BeforeInsert,
+  BeforeUpdate,
 } from 'typeorm';
 
 @Entity('products')
@@ -31,8 +33,8 @@ export class Product {
   @Column({ type: 'float' })
   price: number;
 
-  @Column( {nullable: true} ) // Adjust the type based on your requirements
-  purchasePrice: number ;
+  @Column({ nullable: true }) // Adjust the type based on your requirements
+  purchasePrice: number;
 
   @Column({ nullable: true }) // Adjust the type based on your requirements
   compareAtPrice: number;
@@ -40,8 +42,8 @@ export class Product {
   // Storage details
   @Column('boolean', { default: true }) // Adjust the type based on your requirements
   infiniteStorage: boolean;
-  
-  @Column({ type: 'int', nullable:true })
+
+  @Column({ type: 'int', nullable: true })
   stock: number;
 
   // Storage details
@@ -51,9 +53,9 @@ export class Product {
   @Column({ nullable: true })
   barcode: string;
 
-  @Column({ type: 'float', nullable: true}) // Adjust the type based on your requirements
+  @Column({ type: 'float', nullable: true }) // Adjust the type based on your requirements
   weight: number;
-  
+
   //images
   @Column({ type: 'text', nullable: true })
   imageUrl: string | null;
@@ -65,10 +67,21 @@ export class Product {
 
   @UpdateDateColumn()
   updatedAt: Date;
-  
+
   //active
   @Column({ type: 'boolean', default: true })
   isActive: boolean;
+ 
+  @BeforeInsert()
+  @BeforeUpdate()
+  updateStorageBasedOnInfiniteStorage() {
+    if (this.infiniteStorage) {
+      this.stock = null;
+    } else if (this.stock === null) {
+      // handle the case when infiniteStorage is false and stock is null
+      this.infiniteStorage = true;
+    }
+  }
 
   @ManyToMany(() => Category, category => category.products,) // Define a Many-to-Many relationship with Category
   @JoinTable({
@@ -92,10 +105,10 @@ export class Product {
       nullable: false
     })
   store: Store;
-  
+
   @OneToMany(() => Order, (order) => order.product)
   orders: Order[];
-  
+
   @ManyToOne(() => Brand, (brand) => brand.products)
   brand: Brand[];
 }
