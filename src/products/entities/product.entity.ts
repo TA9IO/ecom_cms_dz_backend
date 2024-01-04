@@ -110,5 +110,5 @@ export class Product {
   orders: Order[];
 
   @ManyToOne(() => Brand, (brand) => brand.products)
-  brand: Brand[];
+  brand: Brand;
 }

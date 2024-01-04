@@ -1,10 +1,7 @@
-import { Type } from 'class-transformer';
-import { IsString, IsNumber, IsNotEmpty, IsArray, IsOptional, IsPositive, IsUrl, IsDateString, IsBoolean, isUUID, IsUUID, Validate, isNotEmpty, ValidateNested } from 'class-validator';
-import { UUID } from 'crypto';
+import { IsArray, IsBoolean, IsNotEmpty, IsNumber, IsOptional, IsPositive, IsString, IsUUID, IsUrl } from 'class-validator';
+import { Brand } from 'src/brands/entities/brand.entity';
 import { Category } from 'src/categories/entities/category.entity';
 import { Store } from 'src/stores/entities/store.entity';
-import { IsArrayExist } from 'src/utils/validators/is-array-exists.validator';
-import { IsExist } from 'src/utils/validators/is-exists.validator';
 
 export class CreateProductDto {
   @IsString()
@@ -80,6 +77,11 @@ export class CreateProductDto {
   
   @IsString()
   @IsUUID("all")
-  store: Store
+  store: Store;
+  
+  @IsNumber()
+  @IsPositive()
+  @IsOptional()
+  brand?: Brand; //optional
 
 }
