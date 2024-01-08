@@ -16,6 +16,15 @@ export class UsersService {
     // const user = this.repo.create()
   }
 
+  async getCurrentUser(CurrentUser: User) {
+  const {id} = CurrentUser
+    const user = this.repo.findOne({
+      where: {
+        id
+      }
+    })
+    return user
+  }
 
   async create(createUserDto: CreateUserDto) {
     const user = this.repo.create(createUserDto);
@@ -31,25 +40,25 @@ export class UsersService {
         id
       }
     });
-  
+
     // If the user doesn't exist, throw a NotFoundException
     if (!existingUser) {
       throw new NotFoundException(`User with ID ${id} not found`);
     }
-  
+
     // Exclude password from the update if it is not provided in the DTO
     if (!updateUserDto.password) {
       delete existingUser.password;
     }
-  
+
     // Merge the existing user with the data from updateUserDto
     this.repo.merge(existingUser, updateUserDto);
-  
+
     // Save the changes
     const updatedUser = await this.repo.save(existingUser);
-  
+
     // Return the updated user
     return updatedUser;
   }
-  
+
 }
